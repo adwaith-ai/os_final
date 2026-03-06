@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <string.h>
 
 int main()
 {
@@ -9,11 +8,14 @@ int main()
     int rt[10],ct[10],tat[10],wt[10];
     char pid[10][5];
 
-    printf("Enter number of processes:\n");
+    printf("Enter number of processes: ");
     scanf("%d",&n);
+
+    printf("\nEnter PID ArrivalTime BurstTime Priority\n");
 
     for(i=0;i<n;i++)
     {
+        printf("Process %d: ",i+1);
         scanf("%s %d %d %d",pid[i],&at[i],&bt[i],&pr[i]);
         rt[i]=bt[i];
     }
@@ -27,7 +29,7 @@ int main()
             if(at[i]<=time && rt[i]>0)
             {
                 if(highest==-1 || pr[i]>pr[highest])
-                highest=i;
+                    highest=i;
             }
         }
 
